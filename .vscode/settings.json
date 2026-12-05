@@ -1,0 +1,4 @@
+{
+  "python.analysis.extraPaths": ["./othello/code"],
+  "python.autoComplete.extraPaths": ["./othello/code"]
+}
