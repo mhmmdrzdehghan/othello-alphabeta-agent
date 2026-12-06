@@ -2,7 +2,8 @@
 import random, sys, time
 sys.path.insert(0, "students")
 from board import Board
-from student_ai import StudentAI, minimax_move, alphabeta_move
+from students import student_ai
+from students.student_ai import StudentAI
 
 def random_positions(n, seed=0):
     rnd = random.Random(seed)
@@ -17,13 +18,14 @@ def random_positions(n, seed=0):
             out.append(b)
     return out
 
-def test_equivalence(depth=3, n=60):
+def test_equivalence(n=60):
     for b in random_positions(n):
         ms = b.legal_moves()
-        a = minimax_move(b.copy(), ms, b.turn, depth)
-        c = alphabeta_move(b.copy(), ms, b.turn, depth)
+        ai = StudentAI(b.turn)
+        a = ai.minimax_move(b.copy(), ms)
+        c = ai.alpha_beta_move(b.copy(), ms)
         assert a == c, (b.grid, a, c)
-    print(f"equivalence OK ({n} positions, depth {depth})")
+    print(f"equivalence OK ({n} positions, depth {student_ai.MAX_DEPTH})")
 
 def play_game():
     ais = {1: StudentAI(1), 2: StudentAI(2)}
